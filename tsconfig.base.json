@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "esModuleInterop": true,
+    "allowJs": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "paths": {
+      "~/common": ["./common"],
+      "~/common/*": ["./common/*"],
+      "~/editor/*": ["./editor/*"],
+      "~/server/*": ["./server/*"],
+      "~/grapesjs-plugins/*": ["./grapesjs-plugins/*"]
+    }
+  }
+}

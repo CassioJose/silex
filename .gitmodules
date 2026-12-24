@@ -1,0 +1,4 @@
+[submodule "silex-dashboard"]
+	path = silex-dashboard
+	url = https://github.com/silexlabs/silex-dashboard.git
+	branch = main

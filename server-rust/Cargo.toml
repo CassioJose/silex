@@ -1,0 +1,53 @@
+[package]
+name = "silex-server"
+version = "0.1.0"
+edition = "2021"
+description = "Silex website builder server - Rust implementation"
+license = "AGPL-3.0-only"
+authors = ["Silex Labs Foundation"]
+
+[dependencies]
+# Web framework
+axum = { version = "0.8", features = ["multipart"] }
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.7", features = ["trace"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling
+thiserror = "2"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Time/dates
+chrono = { version = "0.4", features = ["serde"] }
+
+# Versioning websites, without a git program on the machine
+git2.workspace = true
+
+# Websites made from a template come as the .tar.gz archive of its repository
+flate2 = "1"
+tar = "0.4"
+
+# Utilities
+uuid = { version = "1", features = ["v4", "serde"] }
+mime_guess = "2"
+url = "2"
+
+# Embedded frontend assets (optional, for single-binary distribution)
+rust-embed = { version = "8", optional = true, features = ["include-exclude"] }
+# The hash of the editor's inline script, for its content security policy
+sha2 = { version = "0.11", optional = true }
+base64 = { version = "0.23", optional = true }
+
+[features]
+default = []
+embed-frontend = ["rust-embed", "sha2", "base64"]
+
+[dev-dependencies]
+# Calling the router in tests without opening a socket
+tower = { version = "0.5", features = ["util"] }
